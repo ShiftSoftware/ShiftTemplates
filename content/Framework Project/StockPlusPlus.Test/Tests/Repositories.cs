@@ -5,7 +5,7 @@ using StockPlusPlus.Data.Repositories;
 
 namespace StockPlusPlus.Test.Tests;
 
-[TestCaseOrderer(typeof(PriorityOrderer))]
+[TestMethodOrderer(typeof(PriorityOrderer))]
 [Collection("API Collection")]
 public class Repositories : IDisposable
 {

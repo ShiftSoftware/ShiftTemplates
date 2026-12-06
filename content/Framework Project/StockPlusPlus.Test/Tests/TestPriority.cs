@@ -2,7 +2,7 @@
 
 namespace StockPlusPlus.Test.Tests;
 
-[TestCaseOrderer(typeof(PriorityOrderer))]
+[TestMethodOrderer(typeof(PriorityOrderer))]
 public class TestPriority
 {
     private static int COUNT = 0;

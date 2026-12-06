@@ -93,7 +93,7 @@ internal static class IdentityPreviewHost
         app.UseAuthentication();
         app.UseAuthorization();
         app.UseAntiforgery();
-        // .NET 10 serves the Blazor bootstrap through the static-asset endpoint manifest.
+        // .NET 10 and later serve the Blazor bootstrap through the static-asset endpoint manifest.
         // The preview path allowlist above still excludes appsettings and other application files.
         app.MapStaticAssets();
         IdentityHttpHost.MapAdmissionEndpoints(app);

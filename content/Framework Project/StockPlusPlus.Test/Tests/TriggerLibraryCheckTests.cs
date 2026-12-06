@@ -12,7 +12,8 @@ namespace StockPlusPlus.Test.Tests;
 /// <summary>
 /// The framework's save handlers have taken the place of EntityFrameworkCore.Triggered, and the framework no longer
 /// switches that library on. A host that still registers one of its triggers would lose it without a sign, so the host
-/// does not start, and the message says how to convert the trigger. This is the only test that references the library.
+/// does not start, and the message says how to convert the trigger. The library itself is not referenced: the test uses
+/// a stand-in whose assembly name starts with the library's, because the check goes by that name.
 /// </summary>
 public sealed class TriggerLibraryCheckTests : IAsyncLifetime
 {

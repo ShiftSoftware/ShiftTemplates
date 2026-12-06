@@ -4,7 +4,7 @@
 	<!--#endif -->
 
 	<PropertyGroup>
-		<TargetFramework>net10.0</TargetFramework>
+		<TargetFramework>net11.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 
@@ -18,16 +18,17 @@
 		<DefineConstants>$(DefineConstants);IDENTITY_DEVELOPMENT_APP</DefineConstants>
 	</PropertyGroup>
 	<ItemGroup>
-		<!-- Only for Tests/TriggerLibraryCheckTests.cs: a host that still registers a trigger of this library does not
-		     start. The framework no longer references the library, and nothing else here may use it. -->
-		<PackageReference Include="EntityFrameworkCore.Triggered" Version="3.2.2" />
+		<!-- Only for Tests/TriggerLibraryCheckTests.cs (framework development only): a host that still registers a trigger
+		     of the trigger library does not start. A stand-in for that library, recognised by its assembly name; the
+		     framework no longer references the library itself. Nothing else here may use it. -->
+		<ProjectReference Include="..\..\..\..\ShiftEntity\ShiftEntity.Tests.TriggerLibraryStandIn\ShiftEntity.Tests.TriggerLibraryStandIn.csproj" Condition="Exists('..\..\..\..\ShiftEntity\ShiftEntity.Tests.TriggerLibraryStandIn\ShiftEntity.Tests.TriggerLibraryStandIn.csproj') And '$(ImportShiftFrameworkProjects)'=='true'" />
 	</ItemGroup>
 	<!--#endif -->
 	<ItemGroup>
 		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
 		<PackageReference Include="ShiftSoftware.ShiftFrameworkTestingTools" Version="$(ShiftFrameworkVersion)" />
-		<PackageReference Include="xunit.v3.mtp-off" Version="4.0.3" />
-		<PackageReference Include="xunit.runner.visualstudio" Version="4.0.1">
+		<PackageReference Include="xunit.v3.mtp-off" Version="4.0.4" />
+		<PackageReference Include="xunit.runner.visualstudio" Version="4.0.2">
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 			<PrivateAssets>all</PrivateAssets>
 		</PackageReference>
