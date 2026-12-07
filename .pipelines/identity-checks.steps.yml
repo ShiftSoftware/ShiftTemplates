@@ -1,7 +1,8 @@
 # Only the maintained ShiftTemplates framework pipeline includes these gates.
 #
 # Two tiers. The fast tier runs on every tag that publishes the framework packages: ShiftIdentity.Tests (database-free
-# policy and token tests plus the shared fixtures) and ShiftIdentity.Blazor.Tests (bUnit). Each finishes in seconds.
+# policy and token tests plus the shared fixtures), ShiftIdentity.Blazor.Tests (bUnit) and ShiftIdentity.Auth.Tests
+# (the authentication package: key ring, token checks, bearer registration). Each finishes in seconds.
 # The long-running tier needs the SQL Server container and takes minutes: ShiftIdentity.Tests.LongRunning (every
 # SQL-backed identity test and the real-clock response-floor evidence) and the identity consumer contract in
 # StockPlusPlus.Test. It runs only when the caller passes longRunning: true, which the pipeline derives from a tag
@@ -26,12 +27,16 @@ steps:
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     dotnet build "${{ parameters.identityRoot }}/ShiftIdentity.Blazor.Tests/ShiftIdentity.Blazor.Tests.csproj" --configuration Release
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    dotnet build "${{ parameters.identityRoot }}/ShiftIdentity.Auth.Tests/ShiftIdentity.Auth.Tests.csproj" --configuration Release
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
   displayName: Build identity test projects
 # No SQL connection on purpose: a SQL-backed test that lands in ShiftIdentity.Tests by mistake fails here.
 - pwsh: '& "${{ parameters.identityRoot }}/eng/Test-IdentitySuite.ps1" -Project "${{ parameters.identityRoot }}/ShiftIdentity.Tests/ShiftIdentity.Tests.csproj" -Suite identity-policy -ResultsRoot "$(Agent.TempDirectory)/identity-results" -NoBuild'
   displayName: identity-policy
 - pwsh: '& "${{ parameters.identityRoot }}/eng/Test-IdentitySuite.ps1" -Project "${{ parameters.identityRoot }}/ShiftIdentity.Blazor.Tests/ShiftIdentity.Blazor.Tests.csproj" -Suite identity-ui -ResultsRoot "$(Agent.TempDirectory)/identity-results" -NoBuild'
   displayName: identity-ui
+- pwsh: '& "${{ parameters.identityRoot }}/eng/Test-IdentitySuite.ps1" -Project "${{ parameters.identityRoot }}/ShiftIdentity.Auth.Tests/ShiftIdentity.Auth.Tests.csproj" -Suite identity-auth -ResultsRoot "$(Agent.TempDirectory)/identity-results" -NoBuild'
+  displayName: identity-auth
 - ${{ if parameters.longRunning }}:
   - pwsh: '& "${{ parameters.identityRoot }}/eng/Start-IdentitySql.ps1"'
     displayName: Start owned identity SQL fixture

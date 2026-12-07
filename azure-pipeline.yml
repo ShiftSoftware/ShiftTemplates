@@ -78,6 +78,14 @@ steps:
    condition: and(succeeded(), or(contains(variables['Build.SourceBranch'], 'refs/tags/release-all'), contains(variables['Build.SourceBranch'], 'refs/tags/release-framework')))
    displayName: 'pack ShiftFrameworkTestingTools'
 
+ - script: dotnet pack ../ShiftIdentity/ShiftIdentity.Auth --configuration Release --output $(Build.ArtifactStagingDirectory)/Framework
+   condition: and(succeeded(), or(contains(variables['Build.SourceBranch'], 'refs/tags/release-all'), contains(variables['Build.SourceBranch'], 'refs/tags/release-framework')))
+   displayName: 'pack ShiftIdentity.Auth'
+
+ - script: dotnet pack ../ShiftIdentity/ShiftIdentity.Auth.Validation --configuration Release --output $(Build.ArtifactStagingDirectory)/Framework
+   condition: and(succeeded(), or(contains(variables['Build.SourceBranch'], 'refs/tags/release-all'), contains(variables['Build.SourceBranch'], 'refs/tags/release-framework')))
+   displayName: 'pack ShiftIdentity.Auth.Validation'
+
  - script: dotnet pack ../ShiftIdentity/ShiftIdentity.AspNetCore --configuration Release --output $(Build.ArtifactStagingDirectory)/Framework
    condition: and(succeeded(), or(contains(variables['Build.SourceBranch'], 'refs/tags/release-all'), contains(variables['Build.SourceBranch'], 'refs/tags/release-framework')))
    displayName: 'pack ShiftIdentity.AspNetCore'
