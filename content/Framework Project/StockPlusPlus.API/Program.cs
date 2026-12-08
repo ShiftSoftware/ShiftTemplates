@@ -298,9 +298,10 @@ mvcBuilder.AddShiftIdentityDashboard<DB>(
         },
         // The identity authority (Settings:Authority): SQL-admitted logins, versioned sessions, protected
         // authenticators and the api/identity/v2 account flows, with the deployed routes keeping their shapes.
-        // Settings:FactorProtection holds the keys that protect stored authenticators. The Web client's
-        // ShiftIdentityAuthority setting must match Authority:Enabled. Requires the identity security tables
-        // (the AddIdentitySecurity migration); a host without them stops at startup and says so.
+        // Settings:FactorProtection holds the keys that protect stored authenticators. The Web client signs in,
+        // gets its app codes and renews its session only through the api/identity/v2 addresses, so Authority:Enabled
+        // must be true. Requires the identity security tables (the AddIdentitySecurity migration); a host without
+        // them stops at startup and says so.
         Authority = builder.Configuration.GetSection("Settings:Authority").Get<AuthoritySettingsModel>() ?? new(),
         FactorProtection = builder.Configuration.GetSection("Settings:FactorProtection").Get<FactorProtectionSettings>() ?? new(),
         FrontEndUrl = builder.Configuration.GetValue<string>("Settings:FrontEndUrl"),
