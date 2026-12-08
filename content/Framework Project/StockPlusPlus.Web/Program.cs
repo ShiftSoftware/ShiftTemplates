@@ -80,6 +80,13 @@ builder.Services.AddShiftBlazor(config =>
                .AddLanguage("fr-FR", "French", LanguageScope.Content)
                .AddLanguage("ar-IQ", "Arabic", true, LanguageScope.UI)
                .AddLanguage("ku-IQ", "Kurdish", true);
+#if shiftFrameworkDevelopmentMode
+
+        // Framework development only: StockPlusPlus shows the Compact density, so the team sees the level that will
+        // become the default. The template removes this block from new apps. Remove it when Compact becomes the
+        // default for every app.
+        options.Density = UiDensity.Compact;
+#endif
     };
 
 });
