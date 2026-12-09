@@ -2,7 +2,8 @@
 #
 # Two tiers. The fast tier runs on every tag that publishes the framework packages: ShiftIdentity.Tests (database-free
 # policy and token tests plus the shared fixtures), ShiftIdentity.Blazor.Tests (bUnit) and ShiftIdentity.Auth.Tests
-# (the authentication package: key ring, token checks, bearer registration). Each finishes in seconds.
+# (the authentication package: key ring, token checks, bearer registration), and Login JS's type check and unit tests.
+# Each finishes in seconds.
 # The long-running tier needs the SQL Server container and takes minutes: ShiftIdentity.Tests.LongRunning (every
 # SQL-backed identity test and the real-clock response-floor evidence) and the identity consumer contract in
 # StockPlusPlus.Test. It runs only when the caller passes longRunning: true, which the pipeline derives from a tag
@@ -37,6 +38,19 @@ steps:
   displayName: identity-ui
 - pwsh: '& "${{ parameters.identityRoot }}/eng/Test-IdentitySuite.ps1" -Project "${{ parameters.identityRoot }}/ShiftIdentity.Auth.Tests/ShiftIdentity.Auth.Tests.csproj" -Suite identity-auth -ResultsRoot "$(Agent.TempDirectory)/identity-results" -NoBuild'
   displayName: identity-auth
+# Login JS reads the server's types, routes and answers from files generated from the C# code. identity-policy fails
+# when those files are out of date; login-js fails when Login JS no longer type-checks or reads the answers right.
+- task: UseNode@1
+  inputs:
+    version: '22.x'
+  displayName: Set up Node.js for Login JS
+- pwsh: |
+    npm ci --ignore-scripts
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    npm run test:unit
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+  workingDirectory: ${{ parameters.identityRoot }}/clients/login-js
+  displayName: login-js
 - ${{ if parameters.longRunning }}:
   - pwsh: '& "${{ parameters.identityRoot }}/eng/Start-IdentitySql.ps1"'
     displayName: Start owned identity SQL fixture
