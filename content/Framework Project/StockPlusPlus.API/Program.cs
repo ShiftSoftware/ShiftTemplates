@@ -286,8 +286,8 @@ mvcBuilder.AddShiftIdentityDashboard<DB>(
         },
         Security = new SecuritySettingsModel
         {
-            LockDownInMinutes = 0,
-            LoginAttemptsForLockDown = 1000000,
+            LoginAttemptsForLockDown = 10,
+            LockDownInMinutes = 15,
             RequirePasswordChange = true,
         },
         MfaSettings = new MfaSettingsModel
