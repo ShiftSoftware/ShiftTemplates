@@ -161,6 +161,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "AzureFunctionsAspNetCoreAut
 	ProjectSection(SolutionItems) = preProject
 		..\..\..\AzureFunctionsAspNetCoreAuthorization\Directory.Build.props = ..\..\..\AzureFunctionsAspNetCoreAuthorization\Directory.Build.props
 		..\..\..\AzureFunctionsAspNetCoreAuthorization\Directory.Build.targets = ..\..\..\AzureFunctionsAspNetCoreAuthorization\Directory.Build.targets
+		..\..\..\AzureFunctionsAspNetCoreAuthorization\global.json = ..\..\..\AzureFunctionsAspNetCoreAuthorization\global.json
 		..\..\..\AzureFunctionsAspNetCoreAuthorization\LICENSE = ..\..\..\AzureFunctionsAspNetCoreAuthorization\LICENSE
 		..\..\..\AzureFunctionsAspNetCoreAuthorization\LICENSING.md = ..\..\..\AzureFunctionsAspNetCoreAuthorization\LICENSING.md
 		..\..\..\AzureFunctionsAspNetCoreAuthorization\NOTICE = ..\..\..\AzureFunctionsAspNetCoreAuthorization\NOTICE
