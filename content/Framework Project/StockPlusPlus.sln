@@ -40,6 +40,11 @@ EndProject
 <!--#if addFunctions-->
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "StockPlusPlus.Functions", "StockPlusPlus.Functions\StockPlusPlus.Functions.csproj", "{D781393E-1509-4ABC-BEA2-404A3F829548}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8B0C6F0E-3C55-4C0B-9C0E-5B7B0E0D4A61}"
+	ProjectSection(SolutionItems) = preProject
+		global.json = global.json
+	EndProjectSection
+EndProject
 <!--#endif -->
 
 <!--#if addTest-->

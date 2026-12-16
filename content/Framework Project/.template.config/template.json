@@ -131,7 +131,10 @@
           "condition": "(!internalShiftIdentityHosting)"
         },
         {
-          "exclude": "**/StockPlusPlus.Functions/**",
+          "exclude": [
+            "**/StockPlusPlus.Functions/**",
+            "global.json"
+          ],
           "condition": "(!addFunctions)"
         },
         {

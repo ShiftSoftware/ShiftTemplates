@@ -1,4 +1,6 @@
 ﻿<Project Sdk="Azure.Functions.Sdk/1.1.0">
+	<!-- global.json has the same SDK version: change both together. The SDK generates a project in obj that names it
+	     without a version, and a restore of every csproj after a build fails on that project without global.json. -->
 	<!--#if shiftFrameworkDevelopmentMode-->
 	<Import Project="..\..\..\ShiftFrameworkGlobalSettings.props" />
 	<!--#endif -->

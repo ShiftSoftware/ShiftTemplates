@@ -93,6 +93,15 @@ $problems = @(foreach ($kind in $kinds) {
         $files | Where-Object { $_.Extension -eq '.csproj' -and -not $solution.Contains($_.Name) } | ForEach-Object {
             "${name}: $($_.Name) is not in the solution."
         }
+        # The Functions SDK's version is in two places, because each serves a build that does not see the other.
+        $files | Where-Object { $_.Name -eq "$name.Functions.csproj" } | ForEach-Object {
+            $inProject = [regex]::Match([IO.File]::ReadAllText($_.FullName), 'Sdk="Azure\.Functions\.Sdk/([^"]+)"').Groups[1].Value
+            $globalJson = Join-Path $project 'global.json'
+            $inGlobalJson = if (Test-Path -LiteralPath $globalJson) { (Get-Content -LiteralPath $globalJson -Raw | ConvertFrom-Json).'msbuild-sdks'.'Azure.Functions.Sdk' }
+            if (-not $inProject -or $inProject -ne $inGlobalJson) {
+                "${name}: Azure.Functions.Sdk is '$inProject' in $($_.Name) and '$inGlobalJson' in global.json."
+            }
+        }
     )
 
     Set-Content -LiteralPath (Join-Path $project 'nuget.config') -Value $nugetConfig
@@ -100,6 +109,16 @@ $problems = @(foreach ($kind in $kinds) {
     # numbering started over, it would take one from 2023.
     & dotnet build (Join-Path $project "$name.sln") "-p:RestorePackagesPath=$restored" '-warnaserror:NU1603' '-nodeReuse:false' -nologo -v:q '-clp:ErrorsOnly;NoSummary' | Out-Host
     if ($LASTEXITCODE -ne 0) { $found += "${name}: the solution does not build." }
+
+    # The Functions SDK generates a project in obj, which a pipeline that restores every csproj after a build restores too.
+    foreach ($generated in Get-ChildItem -LiteralPath $project -Recurse -File -Filter 'azure_functions.g.csproj') {
+        & dotnet restore $generated.FullName "-p:RestorePackagesPath=$restored" -nologo -v:q | Out-Host
+        if ($LASTEXITCODE -ne 0) { $found += "${name}: $($generated.Name) does not restore. Check the version in global.json." }
+    }
+    if ($kind.FunctionsAndTests -eq 'true') {
+        & dotnet publish (Join-Path $project "$name.Functions") -c Release -o (Join-Path $project 'published') "-p:RestorePackagesPath=$restored" '-nodeReuse:false' -nologo -v:q '-clp:ErrorsOnly;NoSummary' | Out-Host
+        if ($LASTEXITCODE -ne 0) { $found += "${name}: the Functions project does not publish." }
+    }
 
     $found
     $result = if ($found.Count -eq 0) { 'passed' } else { 'failed' }
