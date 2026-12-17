@@ -86,6 +86,26 @@ steps:
    condition: and(succeeded(), or(contains(variables['Build.SourceBranch'], 'refs/tags/release-all'), contains(variables['Build.SourceBranch'], 'refs/tags/release-framework')))
    displayName: 'pack ShiftIdentity.Auth.Validation'
 
+ - script: dotnet pack ../ShiftIdentity/ShiftIdentity.Auth.AspNetCore --configuration Release --output $(Build.ArtifactStagingDirectory)/Framework
+   condition: and(succeeded(), or(contains(variables['Build.SourceBranch'], 'refs/tags/release-all'), contains(variables['Build.SourceBranch'], 'refs/tags/release-framework')))
+   displayName: 'pack ShiftIdentity.Auth.AspNetCore'
+
+ # The endpoints package must carry its assembly and depend on the authentication package and on ShiftMapper
+ # (its account and profile maps are generated, and a host adding fields of its own maps through ShiftMapper too).
+ - script: |
+    set -euo pipefail
+    package=$(ls $(Build.ArtifactStagingDirectory)/Framework/ShiftSoftware.ShiftIdentity.Auth.AspNetCore.[0-9]*.nupkg)
+    echo "Inspecting $package"
+    contents=$(unzip -Z1 "$package")
+    echo "$contents"
+    grep -qx "lib/net11.0/ShiftSoftware.ShiftIdentity.Auth.AspNetCore.dll" <<< "$contents" || { echo "##vso[task.logissue type=error]$package is missing lib/net11.0/ShiftSoftware.ShiftIdentity.Auth.AspNetCore.dll."; exit 1; }
+    nuspec=$(unzip -p "$package" '*.nuspec')
+    for dependency in ShiftSoftware.ShiftIdentity.Auth ShiftSoftware.ShiftMapper; do
+      grep -q "id=\"$dependency\"" <<< "$nuspec" || { echo "##vso[task.logissue type=error]$package does not depend on $dependency."; exit 1; }
+    done
+   condition: and(succeeded(), or(contains(variables['Build.SourceBranch'], 'refs/tags/release-all'), contains(variables['Build.SourceBranch'], 'refs/tags/release-framework')))
+   displayName: 'Verify the ShiftIdentity.Auth.AspNetCore package'
+
  - script: dotnet pack ../ShiftIdentity/ShiftIdentity.AspNetCore --configuration Release --output $(Build.ArtifactStagingDirectory)/Framework
    condition: and(succeeded(), or(contains(variables['Build.SourceBranch'], 'refs/tags/release-all'), contains(variables['Build.SourceBranch'], 'refs/tags/release-framework')))
    displayName: 'pack ShiftIdentity.AspNetCore'

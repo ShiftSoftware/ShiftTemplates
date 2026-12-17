@@ -5,7 +5,9 @@
 # (the authentication package: key ring, token checks, bearer registration). Each finishes in seconds.
 # The long-running tier needs the SQL Server container and takes minutes: ShiftIdentity.Tests.LongRunning (every
 # SQL-backed identity test and the real-clock response-floor evidence) and the identity consumer contract in
-# StockPlusPlus.Test. It runs only when the caller passes longRunning: true, which the pipeline derives from a tag
+# StockPlusPlus.Test. It also runs the sign-in endpoints package's tests and its sample's tests: they need no database
+# server (SQLite in memory), but every sign-in hashes a password at full cost, so they take about two minutes.
+# It runs only when the caller passes longRunning: true, which the pipeline derives from a tag
 # name that contains "with-long-running-tests" (release-framework-with-long-running-tests, for example).
 parameters:
 - name: identityRoot
@@ -51,6 +53,10 @@ steps:
   - pwsh: '& "${{ parameters.identityRoot }}/eng/Stop-IdentitySql.ps1" -Container "$(IdentitySqlContainer)"'
     condition: always()
     displayName: Remove owned identity SQL fixture
+  - pwsh: '& "${{ parameters.identityRoot }}/eng/Test-IdentitySuite.ps1" -Project "${{ parameters.identityRoot }}/ShiftIdentity.Auth.AspNetCore.Tests/ShiftIdentity.Auth.AspNetCore.Tests.csproj" -Suite identity-auth-endpoints -ResultsRoot "$(Agent.TempDirectory)/identity-results"'
+    displayName: identity-auth-endpoints
+  - pwsh: '& "${{ parameters.identityRoot }}/eng/Test-IdentitySuite.ps1" -Project "${{ parameters.identityRoot }}/samples/ShiftIdentity.Auth.Sample.Tests/ShiftIdentity.Auth.Sample.Tests.csproj" -Suite identity-auth-sample -ResultsRoot "$(Agent.TempDirectory)/identity-results"'
+    displayName: identity-auth-sample
 - task: PublishTestResults@2
   condition: always()
   inputs:
