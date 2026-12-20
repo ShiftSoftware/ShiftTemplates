@@ -509,6 +509,10 @@ if (app.Environment.IsDevelopment())
     //app.UseSwaggerUI();
 
     app.MapRazorPages();
+#if (internalShiftIdentityHosting)
+    // Login JS's auth pages at Identity's sign-in addresses (UseLoginJsAuthPages in StockPlusPlus.Web).
+    app.MapShiftIdentityAuthPages();
+#endif
     app.MapFallbackToFile("index.html");
 }
 
