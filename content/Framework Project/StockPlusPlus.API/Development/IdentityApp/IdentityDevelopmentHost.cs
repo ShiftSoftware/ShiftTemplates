@@ -9,6 +9,7 @@ using ShiftIdentity.Tests.Infrastructure;
 using ShiftSoftware.ShiftIdentity.AspNetCore.Authentication;
 using ShiftSoftware.ShiftIdentity.Blazor.Services;
 using ShiftSoftware.ShiftIdentity.Core;
+using ShiftSoftware.ShiftIdentity.Dashboard.AspNetCore.Extentsions;
 using ShiftSoftware.ShiftIdentity.Data.Authentication;
 using ShiftSoftware.TypeAuth.Core;
 using StockPlusPlus.Data.DbContext;
@@ -77,6 +78,7 @@ public static class IdentityDevelopmentHost
         app.MapPost("/development/stop", () => { app.Lifetime.StopApplication(); return Results.Ok(); });
         // Unknown API routes must never fall through to an application controller or an HTML success response.
         app.Map("/api/{**path}", () => Results.NotFound());
+        app.MapShiftIdentityAuthPages();
         app.MapFallbackToFile("index.html");
         await app.StartAsync();
         origin = app.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!.Addresses.Single();

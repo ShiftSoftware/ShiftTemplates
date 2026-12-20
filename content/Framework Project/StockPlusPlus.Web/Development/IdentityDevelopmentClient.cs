@@ -6,11 +6,12 @@ namespace StockPlusPlus.Web.Development;
 
 internal static class IdentityDevelopmentClient
 {
-    internal static void Configure(IServiceCollection services, string origin, string runID)
+    internal static void Configure(IServiceCollection services, string origin)
     {
-        // A raw client keeps refresh and operation credentials out of the normal bearer handler.
+        // A raw client keeps refresh and operation credentials out of the normal bearer handler. The session stays where
+        // Login JS's auth pages save it after a sign-in.
         services.AddScoped(_ => new DevelopmentTransport { BaseAddress = new Uri(origin) });
-        services.AddIdentityAdmissionSession(sp => sp.GetRequiredService<DevelopmentTransport>(), "identity-development-" + runID);
+        services.AddIdentityAdmissionSession(sp => sp.GetRequiredService<DevelopmentTransport>());
         services.AddScoped(sp => new AuthenticationFlow(sp.GetRequiredService<DevelopmentTransport>(), sp.GetRequiredService<IdentitySession>()));
         services.AddScoped(sp => new AdmissionUiContext(sp.GetRequiredService<AuthenticationFlow>(), sp.GetRequiredService<IdentitySession>(), sp.GetRequiredService<DevelopmentTransport>()));
     }

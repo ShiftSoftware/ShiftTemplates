@@ -33,7 +33,7 @@ var builder = WebAssemblyHostBuilder.CreateDefault(args);
 if (builder.Configuration.GetValue<bool>("IdentityDevelopment") != true ||
     new Uri(builder.HostEnvironment.BaseAddress).Host != "127.0.0.1")
     throw new InvalidOperationException("This client requires the isolated identity development host.");
-var developmentRunID = builder.Configuration["RunID"] ?? throw new InvalidOperationException("Missing owned host identity.");
+_ = builder.Configuration["RunID"] ?? throw new InvalidOperationException("Missing owned host identity.");
 // The owned host serves only synthetic configuration. Resolve every service address from this origin.
 builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
 {
@@ -84,14 +84,9 @@ builder.Services.AddShiftBlazor(config =>
 
 });
 
-#if IDENTITY_DEVELOPMENT_APP
 builder.Services.AddShiftIdentity("StockPlusPlus-Dev", shiftIdentityApiURL, shiftIdentityFrontEndURL, false);
-StockPlusPlus.Web.Development.IdentityDevelopmentClient.Configure(builder.Services, builder.HostEnvironment.BaseAddress, developmentRunID);
-#else
-// Login JS, which ships with ShiftIdentity.Blazor, renews the session, exchanges the code after a sign-in through
-// Identity's page and signs out.
-builder.Services.AddShiftIdentity("StockPlusPlus-Dev", shiftIdentityApiURL, shiftIdentityFrontEndURL, false,
-    configure: o => o.UseLoginJs = true);
+#if IDENTITY_DEVELOPMENT_APP
+StockPlusPlus.Web.Development.IdentityDevelopmentClient.Configure(builder.Services, builder.HostEnvironment.BaseAddress);
 #endif
 
 #if (internalShiftIdentityHosting)
@@ -103,9 +98,6 @@ builder.Services.AddShiftIdentityDashboardBlazor(x =>
 #if IDENTITY_DEVELOPMENT_APP
     x.DynamicTypeAuthActionExpander = () => Task.CompletedTask;
 #else
-    // Sign in on Login JS's auth pages, which the API serves (MapShiftIdentityAuthPages) and wwwroot/identity-auth.json
-    // brands.
-    x.UseLoginJsAuthPages = true;
     x.DynamicTypeAuthActionExpander = async () =>
     {
 #if (includeSampleApp && !IDENTITY_DEVELOPMENT_APP)
