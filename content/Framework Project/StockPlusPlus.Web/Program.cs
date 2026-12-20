@@ -84,12 +84,14 @@ builder.Services.AddShiftBlazor(config =>
 
 });
 
+#if IDENTITY_DEVELOPMENT_APP
+builder.Services.AddShiftIdentity("StockPlusPlus-Dev", shiftIdentityApiURL, shiftIdentityFrontEndURL, false);
+StockPlusPlus.Web.Development.IdentityDevelopmentClient.Configure(builder.Services, builder.HostEnvironment.BaseAddress, developmentRunID);
+#else
 // Login JS, which ships with ShiftIdentity.Blazor, renews the session, exchanges the code after a sign-in through
 // Identity's page and signs out.
 builder.Services.AddShiftIdentity("StockPlusPlus-Dev", shiftIdentityApiURL, shiftIdentityFrontEndURL, false,
     configure: o => o.UseLoginJs = true);
-#if IDENTITY_DEVELOPMENT_APP
-StockPlusPlus.Web.Development.IdentityDevelopmentClient.Configure(builder.Services, builder.HostEnvironment.BaseAddress, developmentRunID);
 #endif
 
 #if (internalShiftIdentityHosting)
@@ -98,12 +100,12 @@ builder.Services.AddShiftIdentityDashboardBlazor(x =>
     x.ShiftIdentityHostingType = ShiftSoftware.ShiftIdentity.Core.ShiftIdentityHostingTypes.External;
     x.LogoPath = "/img/shift-full.png";
     x.Title = "StockPlusPlus";
-    // Sign in on Login JS's auth pages, which the API serves (MapShiftIdentityAuthPages) and wwwroot/identity-auth.json
-    // brands.
-    x.UseLoginJsAuthPages = true;
 #if IDENTITY_DEVELOPMENT_APP
     x.DynamicTypeAuthActionExpander = () => Task.CompletedTask;
 #else
+    // Sign in on Login JS's auth pages, which the API serves (MapShiftIdentityAuthPages) and wwwroot/identity-auth.json
+    // brands.
+    x.UseLoginJsAuthPages = true;
     x.DynamicTypeAuthActionExpander = async () =>
     {
 #if (includeSampleApp && !IDENTITY_DEVELOPMENT_APP)
