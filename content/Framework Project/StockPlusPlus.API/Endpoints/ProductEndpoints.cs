@@ -56,10 +56,12 @@ public static class ProductEndpoints
                 var handler = new ShiftSoftware.ShiftEntity.Web.ShiftEntityCrudHandler<
                     ProductRepository, Data.Entities.Product, ProductListDTO, ProductDTO>();
 
-                var items = await handler.GetSelectedEntitiesAsync(ctx, selectedItems);
-
                 try
                 {
+                    // Refuses a selection over the user's GeneralActionTree.DataGridBulkActionLimit
+                    // with a 400. A minimal API endpoint runs no MVC filter, so the call is inside the try.
+                    var items = await handler.GetSelectedEntitiesAsync(ctx, selectedItems);
+
                     await repo.BulkDeleteAsync(items);
 
                     return Results.Ok(new ShiftEntityResponse<IEnumerable<ProductListDTO>>()
