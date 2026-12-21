@@ -11,9 +11,6 @@
 	</PropertyGroup>
 
 	<!--#if shiftFrameworkDevelopmentMode-->
-	<PropertyGroup Condition="'$(IdentityAdmissionPreview)' == 'true'">
-		<DefineConstants>$(DefineConstants);IDENTITY_ADMISSION_PREVIEW</DefineConstants>
-	</PropertyGroup>
 	<PropertyGroup Condition="'$(IdentityDevelopmentApp)' == 'true'">
 		<DefineConstants>$(DefineConstants);IDENTITY_DEVELOPMENT_APP</DefineConstants>
 	</PropertyGroup>
@@ -21,27 +18,14 @@
 		<ProjectReference Include="..\..\..\..\ShiftIdentity\ShiftIdentity.Tests\ShiftIdentity.Tests.csproj" />
 	</ItemGroup>
 	<Target Name="ValidateIdentityDevelopmentBuild" BeforeTargets="PrepareForBuild" Condition="'$(IdentityDevelopmentApp)' == 'true'">
-		<Error Condition="'$(Configuration)' != 'Debug' Or '$(ImportShiftFrameworkProjects)' != 'true' Or '$(IdentityAdmissionPreview)' == 'true'" Text="IdentityDevelopmentApp requires an isolated local Debug build and cannot be combined with the preview." />
+		<Error Condition="'$(Configuration)' != 'Debug' Or '$(ImportShiftFrameworkProjects)' != 'true'" Text="IdentityDevelopmentApp requires an isolated local Debug build." />
 	</Target>
 	<Target Name="RefuseIdentityDevelopmentPublication" BeforeTargets="Publish;Pack" Condition="'$(IdentityDevelopmentApp)' == 'true'">
 		<Error Text="The disposable identity development app cannot be published or packed." />
 	</Target>
-	<ItemGroup Condition="'$(IdentityAdmissionPreview)' == 'true'">
-		<ProjectReference Include="..\..\..\..\ShiftIdentity\ShiftIdentity.Tests\ShiftIdentity.Tests.csproj" />
-	</ItemGroup>
-	<Target Name="ValidateIdentityPreviewBuild" BeforeTargets="PrepareForBuild" Condition="'$(IdentityAdmissionPreview)' == 'true'">
-		<Error Condition="'$(Configuration)' != 'Debug' Or '$(ImportShiftFrameworkProjects)' != 'true'" Text="IdentityAdmissionPreview requires a local framework Debug build. It must not be published." />
-	</Target>
-	<Target Name="RefuseIdentityPreviewPublication" BeforeTargets="Publish;Pack" Condition="'$(IdentityAdmissionPreview)' == 'true'">
-		<Error Text="The disposable identity preview cannot be published or packed." />
-	</Target>
 	<!-- Framework development only: Settings:Database = SqliteInMemory or SqliteFile runs the sample on SQLite (Program.cs). -->
 	<ItemGroup>
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.1" />
-	</ItemGroup>
-	<ItemGroup Condition="'$(IdentityAdmissionPreview)' != 'true'">
-		<RazorComponent Remove="Development\IdentityPreview\**\*.razor" />
-		<Content Remove="Development\IdentityPreview\**\*.razor" />
 	</ItemGroup>
 	<!--#endif -->
 
