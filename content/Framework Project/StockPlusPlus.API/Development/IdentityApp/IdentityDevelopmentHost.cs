@@ -78,7 +78,6 @@ public static class IdentityDevelopmentHost
         app.MapPost("/development/stop", () => { app.Lifetime.StopApplication(); return Results.Ok(); });
         // Unknown API routes must never fall through to an application controller or an HTML success response.
         app.Map("/api/{**path}", () => Results.NotFound());
-        app.MapShiftIdentityAuthPages();
         app.MapFallbackToFile("index.html");
         await app.StartAsync();
         origin = app.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!.Addresses.Single();
