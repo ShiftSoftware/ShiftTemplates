@@ -502,10 +502,6 @@ if (app.Environment.IsDevelopment())
     //app.UseSwaggerUI();
 
     app.MapRazorPages();
-#if (internalShiftIdentityHosting)
-    // Login JS's auth page at Identity's sign-in addresses.
-    app.MapShiftIdentityAuthPages();
-#endif
     app.MapFallbackToFile("index.html");
 }
 
