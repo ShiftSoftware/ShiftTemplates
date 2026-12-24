@@ -9,6 +9,7 @@ using ShiftIdentity.Tests.Infrastructure;
 using ShiftSoftware.ShiftIdentity.AspNetCore.Authentication;
 using ShiftSoftware.ShiftIdentity.Blazor.Services;
 using ShiftSoftware.ShiftIdentity.Core;
+using ShiftSoftware.ShiftIdentity.Dashboard.AspNetCore.Extentsions;
 using ShiftSoftware.ShiftIdentity.Data.Authentication;
 using ShiftSoftware.TypeAuth.Core;
 using StockPlusPlus.Data.DbContext;

@@ -56,7 +56,7 @@ Credentials default to `SuperUser` / `OneTwo` (`E2E_USER` / `E2E_PASS` to overri
 
 ## Gotchas learned (so the next session doesn't rediscover them)
 
-- **Login**: navigate to a protected route → `/Identity/login` (same-origin Blazor page);
+- **Login**: navigate to a protected route → `/Identity/login` (same-origin Login JS auth page);
   type credentials with `keyboard.type` + Enter, then wait for `localStorage.token`
   (`{"Token":"<jwt>"}`). Programmatic localStorage seeding does not work.
 - **tsx + `page.evaluate`**: never declare a *named* inner function inside an `evaluate`

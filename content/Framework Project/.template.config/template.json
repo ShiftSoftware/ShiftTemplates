@@ -71,7 +71,6 @@
         "StockPlusPlus.Test/Tests/IdentityLoginPolishTests.cs",
         "StockPlusPlus.Test/Tests/IdentitySmtpDeliveryTests.cs",
         "StockPlusPlus.Test/Tests/SyntheticPlace.cs",
-        "StockPlusPlus.API/Development/IdentityPreview/**/*",
         "StockPlusPlus.API/Development/IdentityApp/**/*",
         "StockPlusPlus.Web/Development/**/*",
         "StockPlusPlus.Test/Tests/IdentityDevelopmentAppTests.cs",

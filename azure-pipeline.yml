@@ -27,6 +27,11 @@ steps:
     # the affected builds/tests with the selected SDK before updating the pin.
     version: '11.0.100'
 
+ - task: UseNode@1
+   displayName: 'Use Node.js for the Login JS build in ShiftIdentity.Blazor'
+   inputs:
+    version: '22.x'
+
  - script: git clone https://github.com/ShiftSoftware/ShiftEntity.git ../ShiftEntity
    displayName: 'Clone ShiftEntity'
 

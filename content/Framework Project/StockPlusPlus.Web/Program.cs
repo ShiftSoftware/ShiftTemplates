@@ -33,7 +33,7 @@ var builder = WebAssemblyHostBuilder.CreateDefault(args);
 if (builder.Configuration.GetValue<bool>("IdentityDevelopment") != true ||
     new Uri(builder.HostEnvironment.BaseAddress).Host != "127.0.0.1")
     throw new InvalidOperationException("This client requires the isolated identity development host.");
-var developmentRunID = builder.Configuration["RunID"] ?? throw new InvalidOperationException("Missing owned host identity.");
+_ = builder.Configuration["RunID"] ?? throw new InvalidOperationException("Missing owned host identity.");
 // The owned host serves only synthetic configuration. Resolve every service address from this origin.
 builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
 {
@@ -86,7 +86,7 @@ builder.Services.AddShiftBlazor(config =>
 
 builder.Services.AddShiftIdentity("StockPlusPlus-Dev", shiftIdentityApiURL, shiftIdentityFrontEndURL, false);
 #if IDENTITY_DEVELOPMENT_APP
-StockPlusPlus.Web.Development.IdentityDevelopmentClient.Configure(builder.Services, builder.HostEnvironment.BaseAddress, developmentRunID);
+StockPlusPlus.Web.Development.IdentityDevelopmentClient.Configure(builder.Services, builder.HostEnvironment.BaseAddress);
 #endif
 
 #if (internalShiftIdentityHosting)
@@ -171,11 +171,5 @@ var culture = setMan.GetCulture();
 
 CultureInfo.DefaultThreadCurrentCulture = culture;
 CultureInfo.DefaultThreadCurrentUICulture = culture;
-
-#if IDENTITY_DEVELOPMENT_APP
-await host.Services.GetRequiredService<ShiftSoftware.ShiftIdentity.Blazor.IdentitySession>().RenewAsync();
-#else
-await host.RefreshTokenAsync(50);
-#endif
 
 await host.RunAsync();
