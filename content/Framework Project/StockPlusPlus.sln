@@ -142,6 +142,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{24BC7061-063D-4665-9808-291AAD99C69F}"
 	ProjectSection(SolutionItems) = preProject
 		..\..\..\TypeAuth\clients\javascript\src\access-tree.ts = ..\..\..\TypeAuth\clients\javascript\src\access-tree.ts
+		..\..\..\TypeAuth\clients\javascript\src\accessible-items.ts = ..\..\..\TypeAuth\clients\javascript\src\accessible-items.ts
 		..\..\..\TypeAuth\clients\javascript\src\action-bank.ts = ..\..\..\TypeAuth\clients\javascript\src\action-bank.ts
 		..\..\..\TypeAuth\clients\javascript\src\decimal.ts = ..\..\..\TypeAuth\clients\javascript\src\decimal.ts
 		..\..\..\TypeAuth\clients\javascript\src\index.ts = ..\..\..\TypeAuth\clients\javascript\src\index.ts
