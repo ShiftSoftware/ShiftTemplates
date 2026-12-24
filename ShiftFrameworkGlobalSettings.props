@@ -2,7 +2,7 @@
 	<PropertyGroup>
 		<DefineConstants>shiftFrameworkDevelopmentMode;includeSampleApp;internalShiftIdentityHosting;includeItemTemplateContent</DefineConstants>
 		<ImportShiftFrameworkProjects>true</ImportShiftFrameworkProjects>
-		<ShiftFrameworkVersion>2026.12.19.2</ShiftFrameworkVersion>
+		<ShiftFrameworkVersion>2026.12.24.1</ShiftFrameworkVersion>
 		<TypeAuthVersion>2.0.7</TypeAuthVersion>
 		<AzureFunctionsAspNetCoreAuthorizationVersion>0.0.42</AzureFunctionsAspNetCoreAuthorizationVersion>
 		<ShiftMapperVersion>0.3.7</ShiftMapperVersion>
