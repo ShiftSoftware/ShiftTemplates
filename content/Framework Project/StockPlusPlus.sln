@@ -125,10 +125,18 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "javascript", "javascript", "{9D741DCB-2107-4F32-B6F8-AE93FF69B042}"
 	ProjectSection(SolutionItems) = preProject
 		..\..\..\TypeAuth\clients\javascript\.gitignore = ..\..\..\TypeAuth\clients\javascript\.gitignore
+		..\..\..\TypeAuth\clients\javascript\azure-pipelines.yml = ..\..\..\TypeAuth\clients\javascript\azure-pipelines.yml
+		..\..\..\TypeAuth\clients\javascript\LICENSE = ..\..\..\TypeAuth\clients\javascript\LICENSE
+		..\..\..\TypeAuth\clients\javascript\NOTICE = ..\..\..\TypeAuth\clients\javascript\NOTICE
 		..\..\..\TypeAuth\clients\javascript\package.json = ..\..\..\TypeAuth\clients\javascript\package.json
 		..\..\..\TypeAuth\clients\javascript\package-lock.json = ..\..\..\TypeAuth\clients\javascript\package-lock.json
 		..\..\..\TypeAuth\clients\javascript\README.md = ..\..\..\TypeAuth\clients\javascript\README.md
 		..\..\..\TypeAuth\clients\javascript\tsconfig.json = ..\..\..\TypeAuth\clients\javascript\tsconfig.json
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "automation", "automation", "{5C1E0B7A-3D42-4F0E-9B55-7A1D2C8E6F34}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\..\TypeAuth\clients\javascript\automation\purge-cdn.mjs = ..\..\..\TypeAuth\clients\javascript\automation\purge-cdn.mjs
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{24BC7061-063D-4665-9808-291AAD99C69F}"
@@ -152,6 +160,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "unit", "unit", "{2A75739E-6
 		..\..\..\TypeAuth\clients\javascript\test\unit\export.test.js = ..\..\..\TypeAuth\clients\javascript\test\unit\export.test.js
 		..\..\..\TypeAuth\clients\javascript\test\unit\fixtures.test.js = ..\..\..\TypeAuth\clients\javascript\test\unit\fixtures.test.js
 		..\..\..\TypeAuth\clients\javascript\test\unit\type-auth.test.js = ..\..\..\TypeAuth\clients\javascript\test\unit\type-auth.test.js
+		..\..\..\TypeAuth\clients\javascript\test\unit\version.test.js = ..\..\..\TypeAuth\clients\javascript\test\unit\version.test.js
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "fixtures", "fixtures", "{1BAF8564-1E2A-4CAA-8A55-1E8186BCDB74}"
@@ -714,6 +723,7 @@ Global
 		{F79363DB-A501-46F0-9BC7-EC475912E0C1} = {40E199E8-B4F0-4E38-9431-BAAD775F1FCD}
 		{7242B6B3-FECE-4388-85AC-5547F4CE2659} = {40E199E8-B4F0-4E38-9431-BAAD775F1FCD}
 		{9D741DCB-2107-4F32-B6F8-AE93FF69B042} = {7242B6B3-FECE-4388-85AC-5547F4CE2659}
+		{5C1E0B7A-3D42-4F0E-9B55-7A1D2C8E6F34} = {9D741DCB-2107-4F32-B6F8-AE93FF69B042}
 		{24BC7061-063D-4665-9808-291AAD99C69F} = {9D741DCB-2107-4F32-B6F8-AE93FF69B042}
 		{706E2B09-4316-40A6-856B-31D2C5D0E451} = {9D741DCB-2107-4F32-B6F8-AE93FF69B042}
 		{2A75739E-60EA-425C-8ABF-92E3CF1306E5} = {706E2B09-4316-40A6-856B-31D2C5D0E451}
