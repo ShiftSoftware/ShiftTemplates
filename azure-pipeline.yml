@@ -196,6 +196,11 @@ steps:
    condition: and(succeeded(), or(contains(variables['Build.SourceBranch'], 'refs/tags/release-all'), contains(variables['Build.SourceBranch'], 'refs/tags/release-typeauth')))
    displayName: 'Test TypeAuth.Core'
 
+ # The C# tests above write the answers that TypeAuth JS must give, so a C# rule change stops here until TypeAuth JS follows it.
+ - script: cd ../TypeAuth/clients/javascript && npm ci --ignore-scripts && npm test
+   condition: and(succeeded(), or(contains(variables['Build.SourceBranch'], 'refs/tags/release-all'), contains(variables['Build.SourceBranch'], 'refs/tags/release-typeauth')))
+   displayName: 'Test TypeAuth JS against the C# answers'
+
  - script: dotnet test ../TypeAuth/TypeAuth.AspNetCore.Tests
    condition: and(succeeded(), or(contains(variables['Build.SourceBranch'], 'refs/tags/release-all'), contains(variables['Build.SourceBranch'], 'refs/tags/release-typeauth')))
    displayName: 'Test TypeAuth.AspNetCore'
