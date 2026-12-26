@@ -144,6 +144,25 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "automation", "automation", 
 		..\..\..\TypeAuth\clients\javascript\automation\purge-cdn.mjs = ..\..\..\TypeAuth\clients\javascript\automation\purge-cdn.mjs
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "site", "site", "{3E8A1C52-7B0D-4C96-A1F4-6D29E5B80C17}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\..\TypeAuth\clients\javascript\site\index.html = ..\..\..\TypeAuth\clients\javascript\site\index.html
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "assets", "assets", "{8F47D2B9-15EC-4A3B-9C60-E2B71D5A4F08}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\..\TypeAuth\clients\javascript\site\assets\mark.svg = ..\..\..\TypeAuth\clients\javascript\site\assets\mark.svg
+		..\..\..\TypeAuth\clients\javascript\site\assets\shift.png = ..\..\..\TypeAuth\clients\javascript\site\assets\shift.png
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "fonts", "fonts", "{C6B05E3D-92A7-4D18-8E4B-0F7C3A6D1B95}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\..\TypeAuth\clients\javascript\site\assets\fonts\archivo-latin.woff2 = ..\..\..\TypeAuth\clients\javascript\site\assets\fonts\archivo-latin.woff2
+		..\..\..\TypeAuth\clients\javascript\site\assets\fonts\fragment-mono-latin.woff2 = ..\..\..\TypeAuth\clients\javascript\site\assets\fonts\fragment-mono-latin.woff2
+		..\..\..\TypeAuth\clients\javascript\site\assets\fonts\OFL-Archivo.txt = ..\..\..\TypeAuth\clients\javascript\site\assets\fonts\OFL-Archivo.txt
+		..\..\..\TypeAuth\clients\javascript\site\assets\fonts\OFL-FragmentMono.txt = ..\..\..\TypeAuth\clients\javascript\site\assets\fonts\OFL-FragmentMono.txt
+	EndProjectSection
+EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{24BC7061-063D-4665-9808-291AAD99C69F}"
 	ProjectSection(SolutionItems) = preProject
 		..\..\..\TypeAuth\clients\javascript\src\access-tree.ts = ..\..\..\TypeAuth\clients\javascript\src\access-tree.ts
@@ -776,6 +795,9 @@ Global
 		{7242B6B3-FECE-4388-85AC-5547F4CE2659} = {40E199E8-B4F0-4E38-9431-BAAD775F1FCD}
 		{9D741DCB-2107-4F32-B6F8-AE93FF69B042} = {7242B6B3-FECE-4388-85AC-5547F4CE2659}
 		{5C1E0B7A-3D42-4F0E-9B55-7A1D2C8E6F34} = {9D741DCB-2107-4F32-B6F8-AE93FF69B042}
+		{3E8A1C52-7B0D-4C96-A1F4-6D29E5B80C17} = {9D741DCB-2107-4F32-B6F8-AE93FF69B042}
+		{8F47D2B9-15EC-4A3B-9C60-E2B71D5A4F08} = {3E8A1C52-7B0D-4C96-A1F4-6D29E5B80C17}
+		{C6B05E3D-92A7-4D18-8E4B-0F7C3A6D1B95} = {8F47D2B9-15EC-4A3B-9C60-E2B71D5A4F08}
 		{24BC7061-063D-4665-9808-291AAD99C69F} = {9D741DCB-2107-4F32-B6F8-AE93FF69B042}
 		{706E2B09-4316-40A6-856B-31D2C5D0E451} = {9D741DCB-2107-4F32-B6F8-AE93FF69B042}
 		{2A75739E-60EA-425C-8ABF-92E3CF1306E5} = {706E2B09-4316-40A6-856B-31D2C5D0E451}
