@@ -273,10 +273,12 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "_partials", "_partials", "{
 		..\..\..\TypeAuth\TypeAuth.Docs\layouts\_partials\header.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\_partials\header.html
 		..\..\..\TypeAuth\TypeAuth.Docs\layouts\_partials\logo.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\_partials\logo.html
 		..\..\..\TypeAuth\TypeAuth.Docs\layouts\_partials\menu.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\_partials\menu.html
+		..\..\..\TypeAuth\TypeAuth.Docs\layouts\_partials\setup-screen.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\_partials\setup-screen.html
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "_shortcodes", "_shortcodes", "{BE3F1487-0627-53FC-B92D-C907B2D2B2CA}"
 	ProjectSection(SolutionItems) = preProject
+		..\..\..\TypeAuth\TypeAuth.Docs\layouts\_shortcodes\setup-screen.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\_shortcodes\setup-screen.html
 		..\..\..\TypeAuth\TypeAuth.Docs\layouts\_shortcodes\tab.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\_shortcodes\tab.html
 		..\..\..\TypeAuth\TypeAuth.Docs\layouts\_shortcodes\tabs.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\_shortcodes\tabs.html
 	EndProjectSection
@@ -312,9 +314,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "images", "images", "{7AC5DC
 	ProjectSection(SolutionItems) = preProject
 		..\..\..\TypeAuth\TypeAuth.Docs\static\assets\images\favicon.svg = ..\..\..\TypeAuth\TypeAuth.Docs\static\assets\images\favicon.svg
 		..\..\..\TypeAuth\TypeAuth.Docs\static\assets\images\icon.png = ..\..\..\TypeAuth\TypeAuth.Docs\static\assets\images\icon.png
-		..\..\..\TypeAuth\TypeAuth.Docs\static\assets\images\setup-screen.webp = ..\..\..\TypeAuth\TypeAuth.Docs\static\assets\images\setup-screen.webp
 		..\..\..\TypeAuth\TypeAuth.Docs\static\assets\images\social.png = ..\..\..\TypeAuth\TypeAuth.Docs\static\assets\images\social.png
-		..\..\..\TypeAuth\TypeAuth.Docs\static\assets\images\video-poster.webp = ..\..\..\TypeAuth\TypeAuth.Docs\static\assets\images\video-poster.webp
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "js", "js", "{88896430-3AEF-5843-A32D-1579F4712B9A}"
