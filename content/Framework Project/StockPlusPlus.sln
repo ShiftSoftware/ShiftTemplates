@@ -144,25 +144,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "automation", "automation", 
 		..\..\..\TypeAuth\clients\javascript\automation\purge-cdn.mjs = ..\..\..\TypeAuth\clients\javascript\automation\purge-cdn.mjs
 	EndProjectSection
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "site", "site", "{3E8A1C52-7B0D-4C96-A1F4-6D29E5B80C17}"
-	ProjectSection(SolutionItems) = preProject
-		..\..\..\TypeAuth\clients\javascript\site\index.html = ..\..\..\TypeAuth\clients\javascript\site\index.html
-	EndProjectSection
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "assets", "assets", "{8F47D2B9-15EC-4A3B-9C60-E2B71D5A4F08}"
-	ProjectSection(SolutionItems) = preProject
-		..\..\..\TypeAuth\clients\javascript\site\assets\mark.svg = ..\..\..\TypeAuth\clients\javascript\site\assets\mark.svg
-		..\..\..\TypeAuth\clients\javascript\site\assets\shift.png = ..\..\..\TypeAuth\clients\javascript\site\assets\shift.png
-	EndProjectSection
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "fonts", "fonts", "{C6B05E3D-92A7-4D18-8E4B-0F7C3A6D1B95}"
-	ProjectSection(SolutionItems) = preProject
-		..\..\..\TypeAuth\clients\javascript\site\assets\fonts\archivo-latin.woff2 = ..\..\..\TypeAuth\clients\javascript\site\assets\fonts\archivo-latin.woff2
-		..\..\..\TypeAuth\clients\javascript\site\assets\fonts\fragment-mono-latin.woff2 = ..\..\..\TypeAuth\clients\javascript\site\assets\fonts\fragment-mono-latin.woff2
-		..\..\..\TypeAuth\clients\javascript\site\assets\fonts\OFL-Archivo.txt = ..\..\..\TypeAuth\clients\javascript\site\assets\fonts\OFL-Archivo.txt
-		..\..\..\TypeAuth\clients\javascript\site\assets\fonts\OFL-FragmentMono.txt = ..\..\..\TypeAuth\clients\javascript\site\assets\fonts\OFL-FragmentMono.txt
-	EndProjectSection
-EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{24BC7061-063D-4665-9808-291AAD99C69F}"
 	ProjectSection(SolutionItems) = preProject
 		..\..\..\TypeAuth\clients\javascript\src\access-tree.ts = ..\..\..\TypeAuth\clients\javascript\src\access-tree.ts
@@ -182,6 +163,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "test", "test", "{706E2B09-4
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "unit", "unit", "{2A75739E-60EA-425C-8ABF-92E3CF1306E5}"
 	ProjectSection(SolutionItems) = preProject
+		..\..\..\TypeAuth\clients\javascript\test\unit\docs.test.js = ..\..\..\TypeAuth\clients\javascript\test\unit\docs.test.js
 		..\..\..\TypeAuth\clients\javascript\test\unit\export.test.js = ..\..\..\TypeAuth\clients\javascript\test\unit\export.test.js
 		..\..\..\TypeAuth\clients\javascript\test\unit\fixtures.test.js = ..\..\..\TypeAuth\clients\javascript\test\unit\fixtures.test.js
 		..\..\..\TypeAuth\clients\javascript\test\unit\type-auth.test.js = ..\..\..\TypeAuth\clients\javascript\test\unit\type-auth.test.js
@@ -193,6 +175,156 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "fixtures", "fixtures", "{1B
 		..\..\..\TypeAuth\clients\javascript\test\fixtures\checks.json = ..\..\..\TypeAuth\clients\javascript\test\fixtures\checks.json
 		..\..\..\TypeAuth\clients\javascript\test\fixtures\shared-action-trees.json = ..\..\..\TypeAuth\clients\javascript\test\fixtures\shared-action-trees.json
 		..\..\..\TypeAuth\clients\javascript\test\fixtures\shared-action-trees.ts = ..\..\..\TypeAuth\clients\javascript\test\fixtures\shared-action-trees.ts
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "TypeAuth.Docs", "TypeAuth.Docs", "{865AE431-F350-5E06-BEE6-F0FE72898CDC}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\..\TypeAuth\TypeAuth.Docs\check.mjs = ..\..\..\TypeAuth\TypeAuth.Docs\check.mjs
+		..\..\..\TypeAuth\TypeAuth.Docs\hugo.toml = ..\..\..\TypeAuth\TypeAuth.Docs\hugo.toml
+		..\..\..\TypeAuth\TypeAuth.Docs\README.md = ..\..\..\TypeAuth\TypeAuth.Docs\README.md
+		..\..\..\TypeAuth\TypeAuth.Docs\TypeAuth.Docs.esproj = ..\..\..\TypeAuth\TypeAuth.Docs\TypeAuth.Docs.esproj
+		..\..\..\TypeAuth\TypeAuth.Docs\wrangler.jsonc = ..\..\..\TypeAuth\TypeAuth.Docs\wrangler.jsonc
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "content", "content", "{D51B0B6E-479B-5012-9207-58F2258FBCC3}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\..\TypeAuth\TypeAuth.Docs\content\_index.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\_index.md
+		..\..\..\TypeAuth\TypeAuth.Docs\content\history.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\history.md
+		..\..\..\TypeAuth\TypeAuth.Docs\content\playground.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\playground.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "admin", "admin", "{6477A692-3507-5DBC-9D77-2A3C5B4D4FA4}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\..\TypeAuth\TypeAuth.Docs\content\admin\_index.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\admin\_index.md
+		..\..\..\TypeAuth\TypeAuth.Docs\content\admin\edit.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\admin\edit.md
+		..\..\..\TypeAuth\TypeAuth.Docs\content\admin\give-access.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\admin\give-access.md
+		..\..\..\TypeAuth\TypeAuth.Docs\content\admin\setup-screen.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\admin\setup-screen.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "concepts", "concepts", "{F70BA66C-CDE4-5F5E-823B-F8F51C43A098}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\..\TypeAuth\TypeAuth.Docs\content\concepts\_index.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\concepts\_index.md
+		..\..\..\TypeAuth\TypeAuth.Docs\content\concepts\access-trees.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\concepts\access-trees.md
+		..\..\..\TypeAuth\TypeAuth.Docs\content\concepts\action-trees.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\concepts\action-trees.md
+		..\..\..\TypeAuth\TypeAuth.Docs\content\concepts\action-types.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\concepts\action-types.md
+		..\..\..\TypeAuth\TypeAuth.Docs\content\concepts\filter-queries.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\concepts\filter-queries.md
+		..\..\..\TypeAuth\TypeAuth.Docs\content\concepts\rows.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\concepts\rows.md
+		..\..\..\TypeAuth\TypeAuth.Docs\content\concepts\several-roles.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\concepts\several-roles.md
+		..\..\..\TypeAuth\TypeAuth.Docs\content\concepts\values.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\concepts\values.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "platforms", "platforms", "{5F389E7A-5E7B-5736-8F7A-5D4DDB433322}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\..\TypeAuth\TypeAuth.Docs\content\platforms\_index.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\platforms\_index.md
+		..\..\..\TypeAuth\TypeAuth.Docs\content\platforms\aspnetcore.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\platforms\aspnetcore.md
+		..\..\..\TypeAuth\TypeAuth.Docs\content\platforms\blazor.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\platforms\blazor.md
+		..\..\..\TypeAuth\TypeAuth.Docs\content\platforms\export.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\platforms\export.md
+		..\..\..\TypeAuth\TypeAuth.Docs\content\platforms\javascript.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\platforms\javascript.md
+		..\..\..\TypeAuth\TypeAuth.Docs\content\platforms\testing.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\platforms\testing.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "reference", "reference", "{CC7177E9-A7F9-5940-904F-1CC22A0A0C4F}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\..\TypeAuth\TypeAuth.Docs\content\reference\_index.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\reference\_index.md
+		..\..\..\TypeAuth\TypeAuth.Docs\content\reference\access-tree-format.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\reference\access-tree-format.md
+		..\..\..\TypeAuth\TypeAuth.Docs\content\reference\csharp.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\reference\csharp.md
+		..\..\..\TypeAuth\TypeAuth.Docs\content\reference\javascript.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\reference\javascript.md
+		..\..\..\TypeAuth\TypeAuth.Docs\content\reference\move-to-2.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\reference\move-to-2.md
+		..\..\..\TypeAuth\TypeAuth.Docs\content\reference\problems.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\reference\problems.md
+		..\..\..\TypeAuth\TypeAuth.Docs\content\reference\security.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\reference\security.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "start", "start", "{FF62D99E-33B0-549E-8079-392AE65C9B44}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\..\TypeAuth\TypeAuth.Docs\content\start\_index.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\start\_index.md
+		..\..\..\TypeAuth\TypeAuth.Docs\content\start\full-app.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\start\full-app.md
+		..\..\..\TypeAuth\TypeAuth.Docs\content\start\overview.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\start\overview.md
+		..\..\..\TypeAuth\TypeAuth.Docs\content\start\quick-start.md = ..\..\..\TypeAuth\TypeAuth.Docs\content\start\quick-start.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "layouts", "layouts", "{43AF3431-8AFF-5E30-9FBD-DC2C26717DAF}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\..\TypeAuth\TypeAuth.Docs\layouts\404.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\404.html
+		..\..\..\TypeAuth\TypeAuth.Docs\layouts\baseof.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\baseof.html
+		..\..\..\TypeAuth\TypeAuth.Docs\layouts\home.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\home.html
+		..\..\..\TypeAuth\TypeAuth.Docs\layouts\home.search.json = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\home.search.json
+		..\..\..\TypeAuth\TypeAuth.Docs\layouts\page.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\page.html
+		..\..\..\TypeAuth\TypeAuth.Docs\layouts\robots.txt = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\robots.txt
+		..\..\..\TypeAuth\TypeAuth.Docs\layouts\section.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\section.html
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "_markup", "_markup", "{3D60CDD2-EAAE-5113-9C2A-2A577488836C}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\..\TypeAuth\TypeAuth.Docs\layouts\_markup\render-blockquote.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\_markup\render-blockquote.html
+		..\..\..\TypeAuth\TypeAuth.Docs\layouts\_markup\render-codeblock-live.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\_markup\render-codeblock-live.html
+		..\..\..\TypeAuth\TypeAuth.Docs\layouts\_markup\render-codeblock.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\_markup\render-codeblock.html
+		..\..\..\TypeAuth\TypeAuth.Docs\layouts\_markup\render-heading.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\_markup\render-heading.html
+		..\..\..\TypeAuth\TypeAuth.Docs\layouts\_markup\render-image.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\_markup\render-image.html
+		..\..\..\TypeAuth\TypeAuth.Docs\layouts\_markup\render-link.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\_markup\render-link.html
+		..\..\..\TypeAuth\TypeAuth.Docs\layouts\_markup\render-table.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\_markup\render-table.html
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "_partials", "_partials", "{915CD8F2-90E6-5F86-84FF-6595A6F42DB5}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\..\TypeAuth\TypeAuth.Docs\layouts\_partials\code.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\_partials\code.html
+		..\..\..\TypeAuth\TypeAuth.Docs\layouts\_partials\example.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\_partials\example.html
+		..\..\..\TypeAuth\TypeAuth.Docs\layouts\_partials\footer.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\_partials\footer.html
+		..\..\..\TypeAuth\TypeAuth.Docs\layouts\_partials\head.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\_partials\head.html
+		..\..\..\TypeAuth\TypeAuth.Docs\layouts\_partials\header.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\_partials\header.html
+		..\..\..\TypeAuth\TypeAuth.Docs\layouts\_partials\logo.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\_partials\logo.html
+		..\..\..\TypeAuth\TypeAuth.Docs\layouts\_partials\menu.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\_partials\menu.html
+		..\..\..\TypeAuth\TypeAuth.Docs\layouts\_partials\setup-screen.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\_partials\setup-screen.html
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "_shortcodes", "_shortcodes", "{BE3F1487-0627-53FC-B92D-C907B2D2B2CA}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\..\TypeAuth\TypeAuth.Docs\layouts\_shortcodes\setup-screen.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\_shortcodes\setup-screen.html
+		..\..\..\TypeAuth\TypeAuth.Docs\layouts\_shortcodes\tab.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\_shortcodes\tab.html
+		..\..\..\TypeAuth\TypeAuth.Docs\layouts\_shortcodes\tabs.html = ..\..\..\TypeAuth\TypeAuth.Docs\layouts\_shortcodes\tabs.html
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "static", "static", "{E847CDD3-DFFF-5365-A7BF-1993578D0DA7}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\..\TypeAuth\TypeAuth.Docs\static\_headers = ..\..\..\TypeAuth\TypeAuth.Docs\static\_headers
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "assets", "assets", "{937112B1-B1B3-5201-BF66-F1FE213B50EC}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "css", "css", "{928085BC-FD42-5165-A19F-26B5138D74FA}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\..\TypeAuth\TypeAuth.Docs\static\assets\css\home.css = ..\..\..\TypeAuth\TypeAuth.Docs\static\assets\css\home.css
+		..\..\..\TypeAuth\TypeAuth.Docs\static\assets\css\site.css = ..\..\..\TypeAuth\TypeAuth.Docs\static\assets\css\site.css
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "demo", "demo", "{B084A30A-5771-53B1-B57F-C42CF5EF4CBC}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\..\TypeAuth\TypeAuth.Docs\static\assets\demo\action-trees.json = ..\..\..\TypeAuth\TypeAuth.Docs\static\assets\demo\action-trees.json
+		..\..\..\TypeAuth\TypeAuth.Docs\static\assets\demo\action-trees.ts = ..\..\..\TypeAuth\TypeAuth.Docs\static\assets\demo\action-trees.ts
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "fonts", "fonts", "{FB4D72A5-13A6-5119-AE9C-96BBFC9933D8}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\..\TypeAuth\TypeAuth.Docs\static\assets\fonts\cascadia-mono-LICENSE.txt = ..\..\..\TypeAuth\TypeAuth.Docs\static\assets\fonts\cascadia-mono-LICENSE.txt
+		..\..\..\TypeAuth\TypeAuth.Docs\static\assets\fonts\cascadia-mono.woff2 = ..\..\..\TypeAuth\TypeAuth.Docs\static\assets\fonts\cascadia-mono.woff2
+		..\..\..\TypeAuth\TypeAuth.Docs\static\assets\fonts\manrope-OFL.txt = ..\..\..\TypeAuth\TypeAuth.Docs\static\assets\fonts\manrope-OFL.txt
+		..\..\..\TypeAuth\TypeAuth.Docs\static\assets\fonts\manrope.woff2 = ..\..\..\TypeAuth\TypeAuth.Docs\static\assets\fonts\manrope.woff2
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "images", "images", "{7AC5DC47-5DF6-57BF-9314-3D9FF70F85AA}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\..\TypeAuth\TypeAuth.Docs\static\assets\images\favicon.svg = ..\..\..\TypeAuth\TypeAuth.Docs\static\assets\images\favicon.svg
+		..\..\..\TypeAuth\TypeAuth.Docs\static\assets\images\icon.png = ..\..\..\TypeAuth\TypeAuth.Docs\static\assets\images\icon.png
+		..\..\..\TypeAuth\TypeAuth.Docs\static\assets\images\social.png = ..\..\..\TypeAuth\TypeAuth.Docs\static\assets\images\social.png
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "js", "js", "{88896430-3AEF-5843-A32D-1579F4712B9A}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\..\TypeAuth\TypeAuth.Docs\static\assets\js\home.js = ..\..\..\TypeAuth\TypeAuth.Docs\static\assets\js\home.js
+		..\..\..\TypeAuth\TypeAuth.Docs\static\assets\js\live.js = ..\..\..\TypeAuth\TypeAuth.Docs\static\assets\js\live.js
+		..\..\..\TypeAuth\TypeAuth.Docs\static\assets\js\playground.js = ..\..\..\TypeAuth\TypeAuth.Docs\static\assets\js\playground.js
+		..\..\..\TypeAuth\TypeAuth.Docs\static\assets\js\site.js = ..\..\..\TypeAuth\TypeAuth.Docs\static\assets\js\site.js
+		..\..\..\TypeAuth\TypeAuth.Docs\static\assets\js\typeauth.js = ..\..\..\TypeAuth\TypeAuth.Docs\static\assets\js\typeauth.js
+		..\..\..\TypeAuth\TypeAuth.Docs\static\assets\js\video.js = ..\..\..\TypeAuth\TypeAuth.Docs\static\assets\js\video.js
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ShiftIdentity", "ShiftIdentity", "{628E8BC1-C04D-4681-90A3-5CD4DF6A4003}"
@@ -305,6 +437,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShiftIdentity.Auth.Sample.Tests", "..\..\..\ShiftIdentity\samples\ShiftIdentity.Auth.Sample.Tests\ShiftIdentity.Auth.Sample.Tests.csproj", "{F0243DD9-115E-4369-B0A7-D24664DE46EF}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TypeAuthTests", "..\..\..\TypeAuth\TypeAuth.Core.Tests\TypeAuthTests.csproj", "{F2F000F4-360B-4356-ACAB-6F13400568CC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TypeAuth.AspNetCore.Tests", "..\..\..\TypeAuth\TypeAuth.AspNetCore.Tests\TypeAuth.AspNetCore.Tests.csproj", "{4F14CB7E-B736-5E52-AB8A-EF50AD93D303}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ShiftMapper", "ShiftMapper", "{9E913C84-F40B-415B-876D-126C334E4CE7}"
 	ProjectSection(SolutionItems) = preProject
@@ -718,6 +852,10 @@ Global
 		{F2F000F4-360B-4356-ACAB-6F13400568CC}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F2F000F4-360B-4356-ACAB-6F13400568CC}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F2F000F4-360B-4356-ACAB-6F13400568CC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4F14CB7E-B736-5E52-AB8A-EF50AD93D303}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4F14CB7E-B736-5E52-AB8A-EF50AD93D303}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4F14CB7E-B736-5E52-AB8A-EF50AD93D303}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4F14CB7E-B736-5E52-AB8A-EF50AD93D303}.Release|Any CPU.Build.0 = Release|Any CPU
 		{D0543A79-0A5B-4428-8ACA-89BD86B27E4F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{D0543A79-0A5B-4428-8ACA-89BD86B27E4F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D0543A79-0A5B-4428-8ACA-89BD86B27E4F}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -795,13 +933,28 @@ Global
 		{7242B6B3-FECE-4388-85AC-5547F4CE2659} = {40E199E8-B4F0-4E38-9431-BAAD775F1FCD}
 		{9D741DCB-2107-4F32-B6F8-AE93FF69B042} = {7242B6B3-FECE-4388-85AC-5547F4CE2659}
 		{5C1E0B7A-3D42-4F0E-9B55-7A1D2C8E6F34} = {9D741DCB-2107-4F32-B6F8-AE93FF69B042}
-		{3E8A1C52-7B0D-4C96-A1F4-6D29E5B80C17} = {9D741DCB-2107-4F32-B6F8-AE93FF69B042}
-		{8F47D2B9-15EC-4A3B-9C60-E2B71D5A4F08} = {3E8A1C52-7B0D-4C96-A1F4-6D29E5B80C17}
-		{C6B05E3D-92A7-4D18-8E4B-0F7C3A6D1B95} = {8F47D2B9-15EC-4A3B-9C60-E2B71D5A4F08}
 		{24BC7061-063D-4665-9808-291AAD99C69F} = {9D741DCB-2107-4F32-B6F8-AE93FF69B042}
 		{706E2B09-4316-40A6-856B-31D2C5D0E451} = {9D741DCB-2107-4F32-B6F8-AE93FF69B042}
 		{2A75739E-60EA-425C-8ABF-92E3CF1306E5} = {706E2B09-4316-40A6-856B-31D2C5D0E451}
 		{1BAF8564-1E2A-4CAA-8A55-1E8186BCDB74} = {706E2B09-4316-40A6-856B-31D2C5D0E451}
+		{865AE431-F350-5E06-BEE6-F0FE72898CDC} = {40E199E8-B4F0-4E38-9431-BAAD775F1FCD}
+		{D51B0B6E-479B-5012-9207-58F2258FBCC3} = {865AE431-F350-5E06-BEE6-F0FE72898CDC}
+		{6477A692-3507-5DBC-9D77-2A3C5B4D4FA4} = {D51B0B6E-479B-5012-9207-58F2258FBCC3}
+		{F70BA66C-CDE4-5F5E-823B-F8F51C43A098} = {D51B0B6E-479B-5012-9207-58F2258FBCC3}
+		{5F389E7A-5E7B-5736-8F7A-5D4DDB433322} = {D51B0B6E-479B-5012-9207-58F2258FBCC3}
+		{CC7177E9-A7F9-5940-904F-1CC22A0A0C4F} = {D51B0B6E-479B-5012-9207-58F2258FBCC3}
+		{FF62D99E-33B0-549E-8079-392AE65C9B44} = {D51B0B6E-479B-5012-9207-58F2258FBCC3}
+		{43AF3431-8AFF-5E30-9FBD-DC2C26717DAF} = {865AE431-F350-5E06-BEE6-F0FE72898CDC}
+		{3D60CDD2-EAAE-5113-9C2A-2A577488836C} = {43AF3431-8AFF-5E30-9FBD-DC2C26717DAF}
+		{915CD8F2-90E6-5F86-84FF-6595A6F42DB5} = {43AF3431-8AFF-5E30-9FBD-DC2C26717DAF}
+		{BE3F1487-0627-53FC-B92D-C907B2D2B2CA} = {43AF3431-8AFF-5E30-9FBD-DC2C26717DAF}
+		{E847CDD3-DFFF-5365-A7BF-1993578D0DA7} = {865AE431-F350-5E06-BEE6-F0FE72898CDC}
+		{937112B1-B1B3-5201-BF66-F1FE213B50EC} = {E847CDD3-DFFF-5365-A7BF-1993578D0DA7}
+		{928085BC-FD42-5165-A19F-26B5138D74FA} = {937112B1-B1B3-5201-BF66-F1FE213B50EC}
+		{B084A30A-5771-53B1-B57F-C42CF5EF4CBC} = {937112B1-B1B3-5201-BF66-F1FE213B50EC}
+		{FB4D72A5-13A6-5119-AE9C-96BBFC9933D8} = {937112B1-B1B3-5201-BF66-F1FE213B50EC}
+		{7AC5DC47-5DF6-57BF-9314-3D9FF70F85AA} = {937112B1-B1B3-5201-BF66-F1FE213B50EC}
+		{88896430-3AEF-5843-A32D-1579F4712B9A} = {937112B1-B1B3-5201-BF66-F1FE213B50EC}
 		{628E8BC1-C04D-4681-90A3-5CD4DF6A4003} = {6B5137B3-F21C-483E-B131-54706EE91D55}
 		{0268A80E-1AFF-4726-AF95-E09A08A497AD} = {628E8BC1-C04D-4681-90A3-5CD4DF6A4003}
 		{754EAA8C-D40E-4539-B9C1-A37205415249} = {628E8BC1-C04D-4681-90A3-5CD4DF6A4003}
@@ -837,6 +990,7 @@ Global
 		{0CC729AD-AD78-4D1B-A053-9EAF509C9AF6} = {3A488057-986C-42CF-9D08-659126D2F037}
 		{F0243DD9-115E-4369-B0A7-D24664DE46EF} = {3A488057-986C-42CF-9D08-659126D2F037}
 		{F2F000F4-360B-4356-ACAB-6F13400568CC} = {40E199E8-B4F0-4E38-9431-BAAD775F1FCD}
+		{4F14CB7E-B736-5E52-AB8A-EF50AD93D303} = {40E199E8-B4F0-4E38-9431-BAAD775F1FCD}
 		{9E913C84-F40B-415B-876D-126C334E4CE7} = {6B5137B3-F21C-483E-B131-54706EE91D55}
 		{D0543A79-0A5B-4428-8ACA-89BD86B27E4F} = {9E913C84-F40B-415B-876D-126C334E4CE7}
 		{ECAD7F3C-36AE-4A7F-B31F-BFCC43D59B8E} = {9E913C84-F40B-415B-876D-126C334E4CE7}
