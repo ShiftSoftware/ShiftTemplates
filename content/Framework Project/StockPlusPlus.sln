@@ -282,6 +282,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "_shortcodes", "_shortcodes"
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "static", "static", "{E847CDD3-DFFF-5365-A7BF-1993578D0DA7}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\..\TypeAuth\TypeAuth.Docs\static\_headers = ..\..\..\TypeAuth\TypeAuth.Docs\static\_headers
+	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "assets", "assets", "{937112B1-B1B3-5201-BF66-F1FE213B50EC}"
 EndProject
@@ -308,6 +311,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "images", "images", "{7AC5DC47-5DF6-57BF-9314-3D9FF70F85AA}"
 	ProjectSection(SolutionItems) = preProject
 		..\..\..\TypeAuth\TypeAuth.Docs\static\assets\images\favicon.svg = ..\..\..\TypeAuth\TypeAuth.Docs\static\assets\images\favicon.svg
+		..\..\..\TypeAuth\TypeAuth.Docs\static\assets\images\icon.png = ..\..\..\TypeAuth\TypeAuth.Docs\static\assets\images\icon.png
 		..\..\..\TypeAuth\TypeAuth.Docs\static\assets\images\setup-screen.webp = ..\..\..\TypeAuth\TypeAuth.Docs\static\assets\images\setup-screen.webp
 		..\..\..\TypeAuth\TypeAuth.Docs\static\assets\images\social.png = ..\..\..\TypeAuth\TypeAuth.Docs\static\assets\images\social.png
 		..\..\..\TypeAuth\TypeAuth.Docs\static\assets\images\video-poster.webp = ..\..\..\TypeAuth\TypeAuth.Docs\static\assets\images\video-poster.webp
